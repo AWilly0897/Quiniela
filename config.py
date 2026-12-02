@@ -1,0 +1,10 @@
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+HOST = os.getenv("MYSQL_HOST")
+PORT = int(os.getenv("MYSQL_PORT"))
+USER = os.getenv("MYSQL_USER")
+PASSWORD = os.getenv("MYSQL_PASSWORD")
+DATABASE = os.getenv("MYSQL_DATABASE")

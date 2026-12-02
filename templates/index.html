@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon"  href="../favicon.ico">
+    <title>Estadisticas</title>
+</head>
+<body>
+
+<h2>Analizador de Pares</h2>
+
+<form method="POST">
+    <input type="text" name="par" placeholder="Ingrese un par">
+    <button type="submit">Procesar</button>
+</form>
+
+<pre>{{ resultado }}</pre>
+
+
+<h2>Analizador de Pares Frecuentes</h2>
+
+<form action="/pares_frecuentes" method="get">
+    <button type="submit">
+      Ver Pares Frecuentes
+    </button>
+</form>
+
+<h2>Analizador de Pares NO Frecuentes</h2>
+
+<form action="/pares_no_frecuentes" method="get">
+    <button type="submit">
+      Ver Pares NO Frecuentes
+    </button>
+</form>
+
+
+<h2>Analizador de Pares Por Año</h2>
+
+<form action="/pares_por_anio" method="get">
+    <button type="submit">Ver Pares Por Año</button>
+</form>
+
+<h2>Ranking General 00-99</h2>
+
+<form action="/multi_ranking" method="get">
+    <button type="submit">
+        Ver Ranking General 
+    </button>
+</form>
+<h2>Multi Objetivos 00-99</h2>
+
+<form action="/multi_objetivos" method="get">
+    <button type="submit">
+        Ver Multi Objetivos
+    </button>
+</form>
+
+<h2>Histórico Completo</h2>
+
+<form action="/quiniela" method="get">
+    <button type="submit">
+      Ver Histórico
+    </button>
+</form>
+
+<pre>{{ resultado }}</pre>
+
+</body>
+</html>
+

@@ -1,0 +1,10 @@
+.env
+
+__pycache__/
+*.pyc
+
+29pares.txt
+
+.vscode/
+ 
+vista_previa.html
