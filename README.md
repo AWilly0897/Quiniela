@@ -6,7 +6,6 @@ El proyecto permite descargar datos históricos, procesarlos, generar estadísti
 Características
 Descarga de resultados históricos.
 Procesamiento automático de datos.
-Importación de información a bases de datos MySQL.
 Análisis de pares frecuentes.
 Análisis de pares poco frecuentes.
 Estadísticas por año.
@@ -31,28 +30,20 @@ Quiniela/
 ├── quiniela.py
 ├── pares_por_anio.csv
 ├── quiniela.xlsx
-├── vista_previa.html
 └── favicon.ico
 Requisitos
 Python 3.10 o superior
-MySQL (opcional)
 Bibliotecas Python necesarias para el procesamiento de datos
 Instalación
 Clonar el repositorio:
 
-git clone https://github.com/AWilly0897/Quiniela.git
-Entrar al directorio:
 
 cd Quiniela
 Crear entorno virtual:
 
-python -m venv venv
-Activar entorno virtual:
 
-Windows:
 
-venv\Scripts\activate
-Linux:
+
 
 source venv/bin/activate
 Instalar dependencias:
@@ -75,14 +66,12 @@ pares_por_anio.csv
 Seguridad
 No se incluyen archivos de configuración sensibles.
 
-El archivo .env se encuentra excluido mediante .gitignore.
+
 
 Estado del proyecto
 Proyecto personal de análisis estadístico y exploración de resultados históricos de la Quiniela.
 
 Autor
 AWilly0897
-
-GitHub: https://github.com/AWilly0897
 
 Repositorio reconstruido y actualizado en diciembre de 2026.
