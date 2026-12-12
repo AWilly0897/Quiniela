@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request, send_from_directory
 from de29pares1 import analizar
 from datos_provincia import PROVINCIA
+from datos_cordoba import CORDOBA
+
 app = Flask(__name__)
 
 
@@ -71,6 +73,30 @@ def provincia():
         turno=turno,
         fechas=sorted(PROVINCIA.keys(), reverse=True)
     )
+@app.route("/cordoba")
+def cordoba():
+
+    fecha = request.args.get("fecha", "2026-12-10")
+    turno = request.args.get("turno", "Previa")
+
+    numeros = CORDOBA.get(fecha, {}).get(turno, [])
+
+    premios = []
+
+    for posicion, numero in enumerate(numeros, start=1):
+        premios.append({
+            "posicion": posicion,
+            "numero": numero
+        })
+
+    return render_template(
+        "cordoba.html",
+        premios=premios,
+        fecha=fecha,
+        turno=turno,
+        fechas=sorted(CORDOBA.keys(), reverse=True)
+    )
+
 if __name__ == "__main__":
     app.run(debug=False)
 
