@@ -1,8 +1,11 @@
 from flask import Flask, render_template, request, send_from_directory
 from de29pares1 import analizar
-
+from datos_provincia import PROVINCIA
 app = Flask(__name__)
 
+
+print("ESTE ES MI APP.PY")
+print(app.url_map)
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -45,6 +48,29 @@ def multi_objetivos():
 def quiniela():
     return render_template("quiniela.html")
 
+@app.route("/provincia")
+def provincia():
+
+    fecha = request.args.get("fecha", "2026-12-10")
+    turno = request.args.get("turno", "Previa")
+
+    numeros = PROVINCIA.get(fecha, {}).get(turno, [])
+
+    premios = []
+
+    for posicion, numero in enumerate(numeros, start=1):
+        premios.append({
+            "posicion": posicion,
+            "numero": numero
+        })
+
+    return render_template(
+        "provincia.html",
+        premios=premios,
+        fecha=fecha,
+        turno=turno,
+        fechas=sorted(PROVINCIA.keys(), reverse=True)
+    )
 if __name__ == "__main__":
     app.run(debug=False)
 

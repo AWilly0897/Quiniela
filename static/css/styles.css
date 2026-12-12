@@ -1,0 +1,128 @@
+/* ==================================
+   PROVINCIA DE BUENOS AIRES
+================================== */
+
+.provincia-container{
+    max-width:900px;
+    margin:30px auto;
+    padding:20px;
+}
+
+.provincia-container h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.filtros-provincia{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content:center;
+    margin-bottom:25px;
+}
+
+.campo{
+    display:flex;
+    flex-direction:column;
+}
+
+.campo label{
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.campo input,
+.campo select{
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.filtros-provincia button{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#0d6efd;
+    color:white;
+}
+
+.cabeza-box{
+    background:linear-gradient(135deg,#0d6efd,#0047ab);
+    color:white;
+    text-align:center;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.titulo-cabeza{
+    display:block;
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.numero-cabeza{
+    display:block;
+    font-size:48px;
+    font-weight:bold;
+}
+
+.accordion{
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid #ddd;
+}
+
+.accordion summary{
+    cursor:pointer;
+    padding:15px;
+    font-weight:bold;
+    background:#f1f1f1;
+}
+
+.accordion-content{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.fila-premio{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.fila-premio:last-child{
+    border-bottom:none;
+}
+
+.posicion{
+    font-weight:bold;
+}
+
+.numero{
+    color:#0d6efd;
+    font-weight:bold;
+}
+
+@media (max-width: 768px){
+
+    .accordion-content{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 480px){
+
+    .accordion-content{
+        grid-template-columns: 1fr;
+    }
+
+}
