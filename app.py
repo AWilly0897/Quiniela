@@ -1,26 +1,9 @@
 from flask import Flask, render_template, request
 from de29pares1 import analizar
-
-import mysql.connector
-from config import HOST, PORT, USER, PASSWORD, DATABASE
+from config import DATABASE_URL, obtener_conexion
 
 
 app = Flask(__name__)
-
-
-# =====================================================
-# CONEXION A MYSQL
-# =====================================================
-
-def obtener_conexion():
-
-    return mysql.connector.connect(
-        host=HOST,
-        port=PORT,
-        user=USER,
-        password=PASSWORD,
-        database=DATABASE
-    )
 
 
 # =====================================================
@@ -43,7 +26,12 @@ def consultar_loteria(tabla, fecha="", turno="Previa"):
         raise ValueError("Tabla no permitida")
 
     conexion = obtener_conexion()
-    cursor = conexion.cursor(dictionary=True)
+
+    if DATABASE_URL:
+        from psycopg2.extras import RealDictCursor
+        cursor = conexion.cursor(cursor_factory=RealDictCursor)
+    else:
+        cursor = conexion.cursor(dictionary=True)
 
     try:
 
@@ -58,7 +46,7 @@ def consultar_loteria(tabla, fecha="", turno="Previa"):
         )
 
         fechas = [
-            fila["fecha"].strftime("%Y-%m-%d")
+            fila["fecha"].strftime("%Y-%m-%d") if hasattr(fila["fecha"], "strftime") else str(fila["fecha"])
             for fila in cursor.fetchall()
         ]
 
@@ -92,7 +80,6 @@ def consultar_loteria(tabla, fecha="", turno="Previa"):
 
         cursor.close()
         conexion.close()
-
 
 # =====================================================
 # PAGINA PRINCIPAL
