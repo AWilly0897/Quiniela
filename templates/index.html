@@ -104,6 +104,29 @@
             cursor: pointer;
         }
 
+        /* ===================================
+   CORRECCION FORMULARIO EN MOVILES
+=================================== */
+
+        @media (max-width: 600px) {
+
+            .form-busqueda {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .form-busqueda input {
+                width: 100%;
+                min-width: 0;
+                flex: none;
+            }
+
+            .form-busqueda button {
+                width: 100%;
+            }
+        }
+
         .resultado {
             margin-top: 20px;
             background: #f5f7fb;
@@ -277,7 +300,8 @@
 
                 <p>
                     Aquí podrás consultar resultados diarios, históricos completos, estadísticas generales de los pares
-                    del 00 al 99, análisis de acompañantes, matrices comparativas y herramientas desarrolladas específicamente para
+                    del 00 al 99, análisis de acompañantes, matrices comparativas y herramientas desarrolladas
+                    específicamente para
                     estudiar el comportamiento de los números a lo largo del tiempo.
                 </p>
 
@@ -361,7 +385,7 @@
             <h3>ESPACIO PUBLICITARIO 728 x 90</h3>
         </div>
 
-                <!-- AVISO LEGAL -->
+        <!-- AVISO LEGAL -->
         <section class="card aviso-legal">
             <h2>⚖️ Información y Responsabilidad de Uso</h2>
             <hr>
@@ -400,4 +424,3 @@
 </body>
 
 </html>
-

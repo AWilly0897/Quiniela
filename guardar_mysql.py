@@ -194,10 +194,11 @@ def cargar_json_en_tabla(archivo_json, tabla):
                 cursor.execute(
                     f"""
                     INSERT INTO `{tabla}`
-                    (fecha, turno, posicion, numero)
-                    VALUES (%s, %s, %s, %s)
+                    (loteria, fecha, turno, posicion, numero)
+                    VALUES (%s, %s, %s, %s, %s)
                     """,
                     (
+                        tabla,
                         fecha,
                         turno,
                         posicion,

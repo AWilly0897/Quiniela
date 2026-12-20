@@ -48,6 +48,10 @@
 
 .campo input,
 .campo select{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
     padding:10px;
     border-radius:8px;
     border:1px solid #ccc;
@@ -133,3 +137,23 @@
 
 }
 
+/* ===================================
+   FORMULARIO RESPONSIVO
+   ALGORITMOS ESTADÍSTICOS
+=================================== */
+
+@media (max-width: 600px) {
+
+    form {
+        max-width: 100%;
+    }
+
+    form input {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+
+    form button {
+        max-width: 100%;
+    }
+}
