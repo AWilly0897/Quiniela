@@ -8,3 +8,5 @@ __pycache__/
 .vscode/
  
 vista_previa.html
+
+migrar_postgres.py
