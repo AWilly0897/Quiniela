@@ -270,6 +270,95 @@
             padding: 20px;
             color: #666;
         }
+
+        /* ===================================
+   CONTACTO Y TRANSFERENCIAS
+=================================== */
+
+        .transferencias {
+            text-align: center;
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .10);
+        }
+
+        .transferencias h2 {
+            color: #0d6efd;
+            margin-bottom: 20px;
+        }
+
+        .transferencias-datos {
+            background: #eef2f7;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .transferencias-datos p {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .alias {
+            font-size: 22px;
+            font-weight: bold;
+            color: #15803d;
+            overflow-wrap: anywhere;
+        }
+
+        .botones-transferencia {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn-whatsapp,
+        .btn-copiar {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-whatsapp {
+            background: #16a34a;
+        }
+
+        .btn-copiar {
+            background: #0d6efd;
+        }
+
+        .btn-whatsapp:hover {
+            background: #15803d;
+        }
+
+        .btn-copiar:hover {
+            background: #0954c7;
+        }
+
+        @media (max-width: 600px) {
+            .transferencias {
+                padding: 20px 15px;
+            }
+
+            .botones-transferencia {
+                flex-direction: column;
+            }
+
+            .btn-whatsapp,
+            .btn-copiar {
+                width: 100%;
+                text-align: center;
+            }
+        }
     </style>
 
 </head>
@@ -387,7 +476,10 @@
         <div class="publicidad">
             <h3>ESPACIO PUBLICITARIO 728 x 90</h3>
         </div>
+       
 
+        <!-- CONTACTO Y COLABORACIONES -->
+        {% include 'bloque_contacto.html' %}
         <!-- AVISO LEGAL -->
         <section class="card aviso-legal">
             <h2>⚖️ Información y Responsabilidad de Uso</h2>
@@ -422,6 +514,7 @@
             QUINELA CIUDAD © 2026 Ernesto Ireneo Lora
         </footer>
 
+        
     </div>
 
 </body>

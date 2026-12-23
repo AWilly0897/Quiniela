@@ -1,0 +1,47 @@
+<!-- BLOQUE CONTACTO Y COLABORACIONES (templates/bloque_contacto.html) -->
+<section class="transferencias">
+    <h2>☕ Invitame un Cafecito / Colaboraciones</h2>
+
+    <p style="margin-bottom: 18px; color: #555; font-size: 16px;">
+        Si las estadísticas y herramientas de este sitio te resultan útiles, podés colaborar con el mantenimiento del proyecto realizando una transferencia.
+    </p>
+
+    <div class="transferencias-datos">
+        <p><strong>Titular:</strong> Ernesto Lora</p>
+        <p><strong>Banco:</strong> Banco Supervielle</p>
+        <p style="margin-bottom: 0;"><strong>Alias:</strong> <span class="alias" id="alias-cuenta">POPA.Ciervo.Camisa</span></p>
+    </div>
+
+    <div class="botones-transferencia">
+        <button type="button" class="btn-copiar" id="btn-copiar-alias" onclick="copiarAlias()">
+            📋 Copiar Alias
+        </button>
+
+        <a href="https://wa.me" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="btn-whatsapp">
+            💬 WhatsApp: 11 7825-1446
+        </a>
+    </div>
+</section>
+
+<script>
+    function copiarAlias() {
+        const alias = document.getElementById('alias-cuenta').innerText;
+        const boton = document.getElementById('btn-copiar-alias');
+
+        navigator.clipboard.writeText(alias).then(() => {
+            const textoOriginal = boton.innerText;
+            boton.innerText = '✅ ¡Alias copiado!';
+            boton.style.background = '#15803d';
+
+            setTimeout(() => {
+                boton.innerText = textoOriginal;
+                boton.style.background = '#0d6efd';
+            }, 2500);
+        }).catch(() => {
+            alert('Copiá este alias manualmente: ' + alias);
+        });
+    }
+</script>
