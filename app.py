@@ -183,7 +183,6 @@ def ciudad():
 # =====================================================
 # PROVINCIA DE BUENOS AIRES
 # =====================================================
-
 @app.route("/buenosaires")
 def buenosaires():
 

@@ -110,6 +110,7 @@ def cargar_json_en_tabla(archivo_json, tabla):
 
         return
 
+
     with ruta.open(
         "r",
         encoding="utf-8"

@@ -1,4 +1,4 @@
-<!-- BLOQUE INDEPENDIENTE: POSIBLES SALIDORES (templates/bloque_salidores.html) -->
+<!-- BLOQUE INDEPENDIENTE: POSIBLES SALIDORES Y TIRADORES DE AZAR (templates/bloque_salidores.html) -->
 <section class="card" style="margin-top: 25px; text-align: center; background: linear-gradient(135deg, #ffffff, #f8fafc); border: 2px solid #dbeafe;">
     <h2 style="color: #0d6efd; margin-bottom: 10px; font-size: 26px;">
         🎯 Posibles Salidores Antes de Fin de Año
@@ -9,7 +9,7 @@
     </p>
 
     <!-- BOLILLAS CON LOS NUMEROS (Rotables) -->
-    <div style="display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 20px;">
+    <div style="display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 28px;">
         <span style="display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #0d6efd, #0954c7); color: white; font-size: 30px; font-weight: bold; box-shadow: 0 4px 12px rgba(13, 110, 253, 0.35);">
             17
         </span>
@@ -21,10 +21,103 @@
         </span>
     </div>
 
+    <!-- SEPARADOR Y LOS 3 TIRADORES DE AZAR -->
+    <div style="border-top: 2px dashed #cbd5e1; padding-top: 24px; margin-bottom: 24px;">
+        <h3 style="color: #0f172a; font-size: 22px; margin-bottom: 8px;">
+            🎰 Probá tu suerte con el Ambo, el Terno y el Cuaterno
+        </h3>
+        <p style="color: #475569; font-size: 15px; margin-bottom: 22px;">
+            Hacé girar cada rodillo y detenelo cuando quieras para sacar tu jugada al azar:
+        </p>
+
+        <!-- CONTENEDOR DE LOS 3 RODILLOS -->
+        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+
+            <!-- 1. AMBO (2 CIFRAS) -->
+            <div style="background-color: #0f172a; padding: 20px; border-radius: 14px; min-width: 220px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);">
+                <h4 style="color: #38bdf8; font-size: 18px; margin-bottom: 4px; letter-spacing: 1px;">AMBO</h4>
+                <p style="color: #94a3b8; font-size: 12px; margin-bottom: 14px;">2 Cifras (00 al 99)</p>
+                
+                <div style="display: flex; justify-content: center; gap: 8px; margin-bottom: 16px;">
+                    <div id="ambo-0" style="background: #1e293b; color: #00ff88; font-family: Consolas, monospace; font-size: 36px; font-weight: bold; width: 48px; height: 62px; line-height: 62px; border: 2px solid #334155; border-radius: 8px;">0</div>
+                    <div id="ambo-1" style="background: #1e293b; color: #00ff88; font-family: Consolas, monospace; font-size: 36px; font-weight: bold; width: 48px; height: 62px; line-height: 62px; border: 2px solid #334155; border-radius: 8px;">0</div>
+                </div>
+
+                <button type="button" id="btn-ambo" onclick="alternarRodillo('ambo', 2)" style="background-color: #0d6efd; color: white; font-size: 14px; font-weight: bold; border: none; border-radius: 8px; padding: 11px 16px; cursor: pointer; width: 100%; transition: background 0.2s;">
+                    GIRAR AMBO
+                </button>
+            </div>
+
+            <!-- 2. TERNO (3 CIFRAS) -->
+            <div style="background-color: #0f172a; padding: 20px; border-radius: 14px; min-width: 245px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);">
+                <h4 style="color: #38bdf8; font-size: 18px; margin-bottom: 4px; letter-spacing: 1px;">TERNO</h4>
+                <p style="color: #94a3b8; font-size: 12px; margin-bottom: 14px;">3 Cifras (000 al 999)</p>
+                
+                <div style="display: flex; justify-content: center; gap: 8px; margin-bottom: 16px;">
+                    <div id="terno-0" style="background: #1e293b; color: #00ff88; font-family: Consolas, monospace; font-size: 36px; font-weight: bold; width: 48px; height: 62px; line-height: 62px; border: 2px solid #334155; border-radius: 8px;">0</div>
+                    <div id="terno-1" style="background: #1e293b; color: #00ff88; font-family: Consolas, monospace; font-size: 36px; font-weight: bold; width: 48px; height: 62px; line-height: 62px; border: 2px solid #334155; border-radius: 8px;">0</div>
+                    <div id="terno-2" style="background: #1e293b; color: #00ff88; font-family: Consolas, monospace; font-size: 36px; font-weight: bold; width: 48px; height: 62px; line-height: 62px; border: 2px solid #334155; border-radius: 8px;">0</div>
+                </div>
+
+                <button type="button" id="btn-terno" onclick="alternarRodillo('terno', 3)" style="background-color: #0d6efd; color: white; font-size: 14px; font-weight: bold; border: none; border-radius: 8px; padding: 11px 16px; cursor: pointer; width: 100%; transition: background 0.2s;">
+                    GIRAR TERNO
+                </button>
+            </div>
+
+            <!-- 3. CUATERNO (4 CIFRAS) -->
+            <div style="background-color: #0f172a; padding: 20px; border-radius: 14px; min-width: 280px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);">
+                <h4 style="color: #38bdf8; font-size: 18px; margin-bottom: 4px; letter-spacing: 1px;">CUATERNO</h4>
+                <p style="color: #94a3b8; font-size: 12px; margin-bottom: 14px;">4 Cifras (0000 al 9999)</p>
+                
+                <div style="display: flex; justify-content: center; gap: 8px; margin-bottom: 16px;">
+                    <div id="cuaterno-0" style="background: #1e293b; color: #00ff88; font-family: Consolas, monospace; font-size: 36px; font-weight: bold; width: 48px; height: 62px; line-height: 62px; border: 2px solid #334155; border-radius: 8px;">0</div>
+                    <div id="cuaterno-1" style="background: #1e293b; color: #00ff88; font-family: Consolas, monospace; font-size: 36px; font-weight: bold; width: 48px; height: 62px; line-height: 62px; border: 2px solid #334155; border-radius: 8px;">0</div>
+                    <div id="cuaterno-2" style="background: #1e293b; color: #00ff88; font-family: Consolas, monospace; font-size: 36px; font-weight: bold; width: 48px; height: 62px; line-height: 62px; border: 2px solid #334155; border-radius: 8px;">0</div>
+                    <div id="cuaterno-3" style="background: #1e293b; color: #00ff88; font-family: Consolas, monospace; font-size: 36px; font-weight: bold; width: 48px; height: 62px; line-height: 62px; border: 2px solid #334155; border-radius: 8px;">0</div>
+                </div>
+
+                <button type="button" id="btn-cuaterno" onclick="alternarRodillo('cuaterno', 4)" style="background-color: #0d6efd; color: white; font-size: 14px; font-weight: bold; border: none; border-radius: 8px; padding: 11px 16px; cursor: pointer; width: 100%; transition: background 0.2s;">
+                    GIRAR CUATERNO
+                </button>
+            </div>
+
+        </div>
+    </div>
+
     <p style="color: #15803d; font-weight: bold; font-size: 16px; margin-bottom: 6px;">
         🍀 ¡Si te dan suerte y acertás, acordate de invitar un cafecito más abajo para apoyar el proyecto!
     </p>
     <p style="color: #64748b; font-size: 12px; margin-bottom: 0;">
-        *Proyección basada en análisis estadístico histórico. No garantiza resultados.
+        *Proyección basada en análisis estadístico histórico. No garantiza resultados, pero a la suerte hay que acompañarla.
     </p>
 </section>
+
+<script>
+    const rodillosEstado = {
+        ambo: { girando: false, intervalo: null, nombre: "AMBO" },
+        terno: { girando: false, intervalo: null, nombre: "TERNO" },
+        cuaterno: { girando: false, intervalo: null, nombre: "CUATERNO" }
+    };
+
+    function alternarRodillo(tipo, cantidadDigitos) {
+        const estado = rodillosEstado[tipo];
+        const boton = document.getElementById("btn-" + tipo);
+
+        if (!estado.girando) {
+            estado.girando = true;
+            boton.textContent = "DETENER";
+            boton.style.backgroundColor = "#dc2626";
+
+            estado.intervalo = setInterval(() => {
+                for (let i = 0; i < cantidadDigitos; i++) {
+                    document.getElementById(tipo + "-" + i).textContent = Math.floor(Math.random() * 10);
+                }
+            }, 40);
+        } else {
+            estado.girando = false;
+            clearInterval(estado.intervalo);
+            boton.textContent = "GIRAR " + estado.nombre;
+            boton.style.backgroundColor = "#0d6efd";
+        }
+    }
+</script>

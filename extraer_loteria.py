@@ -224,23 +224,18 @@ def identificar_turno(texto):
 # EXTRAER LOS 20 PREMIOS DE UNA TABLA
 # =====================================================
 
-def extraer_premios(tabla):
+def extraer_premios(tabla, nombre_loteria):
 
     premios = {}
 
     for fila in tabla.find_all("tr"):
 
-        columnas = fila.find_all(
-            ["td", "th"]
-        )
+        columnas = fila.find_all(["td", "th"])
 
         valores = [
             columna.get_text(" ", strip=True)
             for columna in columnas
         ]
-
-        # Cada fila contiene dos pares:
-        # posicion, numero, posicion, numero
 
         if len(valores) < 4:
             continue
@@ -263,15 +258,30 @@ def extraer_premios(tabla):
             if not 1 <= posicion <= 20:
                 continue
 
-            # Admitir resultados de 3 o 4 cifras.
-            # Conservar siempre los ceros iniciales.
-
-            if not re.fullmatch(r"\d{3,4}", numero):
+            # Admitir números de 3, 4 o 5 cifras
+            if not re.fullmatch(r"\d{3,5}", numero):
                 continue
 
-            numero = numero.zfill(4)
+            # Córdoba y Buenos Aires:
+            # eliminar la decena de mil si tiene 5 cifras
+            if nombre_loteria in ("cordoba", "buenosaires"):
 
-            # No aceptar posiciones contradictorias.
+                if len(numero) == 5:
+                    numero = numero[-4:]
+
+            # Uruguaya:
+            # conservar exactamente sus tres cifras
+            elif nombre_loteria == "uruguaya":
+
+                if len(numero) != 3:
+                    continue
+
+            # Otras loterías:
+            # conservar las cuatro cifras
+            else:
+
+                if len(numero) != 4:
+                    continue
 
             if (
                 posicion in premios
@@ -280,8 +290,6 @@ def extraer_premios(tabla):
                 return []
 
             premios[posicion] = numero
-
-    # Solo aceptar sorteos con 20 posiciones.
 
     if set(premios.keys()) != set(range(1, 21)):
         return []
@@ -443,7 +451,7 @@ def extraer_loteria(url, nombre_loteria):
         # EXTRAER PREMIOS
         # -------------------------------------------------
 
-        numeros = extraer_premios(tabla)
+        numeros = extraer_premios(tabla, nombre_clave)
 
         if len(numeros) != 20:
             continue
