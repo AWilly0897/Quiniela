@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados Quini 6</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='image/favicon.ico') }}"
+          type="image/x-icon">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <style>
+        .bolillas-q6 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 10px;
+        }
+        .bolilla-q6 {
+            width: 44px;
+            height: 44px;
+            background: #16a34a;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.15rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .bolilla-revancha { background: #dc2626; }
+        .bolilla-siempre { background: #2563eb; }
+        .bolilla-extra {
+            width: 38px;
+            height: 38px;
+            font-size: 1rem;
+            background: #475569;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="buenosaires-container">
+
+        <h2>Quini 6</h2>
+
+        <!-- FORMULARIO DE CONSULTA POR FECHA -->
+        <form method="GET"
+              action="{{ url_for('quini6') }}"
+              class="filtros-buenosaires">
+
+            <div class="campo">
+                <label for="fecha">Fecha del Sorteo</label>
+                <select id="fecha" name="fecha" required>
+                    {% for f in fechas %}
+                        <option value="{{ f }}" {% if f == fecha %}selected{% endif %}>
+                            {{ f }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">
+                Consultar
+            </button>
+
+        </form>
+
+        <!-- RESULTADOS DEL SORTEO -->
+        {% if sorteo and sorteo.tradicional %}
+
+            <div class="cabeza-box" style="display: flex; justify-content: center; align-items: center; gap: 10px;">
+                <span class="titulo-cabeza" style="color: #ffffff; font-size: 1.3rem;">
+                    Concurso N°
+                </span>
+                <span class="numero-cabeza" style="color: #fbbf24; font-size: 1.5rem; font-weight: bold;">
+                    {{ sorteo.concurso }}
+                </span>
+            </div>
+
+            <!-- TRADICIONAL -->
+            <details class="accordion" open>
+                <summary>Tradicional (Primer Sorteo) - {{ sorteo.fecha }}</summary>
+                <div class="accordion-content">
+                    <div class="bolillas-q6">
+                        {% for num in sorteo.tradicional %}
+                            <span class="bolilla-q6">{{ num }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+
+            <!-- SEGUNDA VUELTA -->
+            <details class="accordion" open>
+                <summary>La Segunda del Quini - {{ sorteo.fecha }}</summary>
+                <div class="accordion-content">
+                    <div class="bolillas-q6">
+                        {% for num in sorteo.segunda %}
+                            <span class="bolilla-q6">{{ num }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+
+            <!-- REVANCHA -->
+            <details class="accordion" open>
+                <summary>Revancha - {{ sorteo.fecha }}</summary>
+                <div class="accordion-content">
+                    <div class="bolillas-q6">
+                        {% for num in sorteo.revancha %}
+                            <span class="bolilla-q6 bolilla-revancha">{{ num }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+
+            <!-- SIEMPRE SALE -->
+            <details class="accordion" open>
+                <summary>Siempre Sale - {{ sorteo.fecha }}</summary>
+                <div class="accordion-content">
+                    <div class="bolillas-q6">
+                        {% for num in sorteo.siempre_sale %}
+                            <span class="bolilla-q6 bolilla-siempre">{{ num }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+
+            <!-- POZO EXTRA -->
+            <details class="accordion" open>
+                <summary>Premio Extra - {{ sorteo.fecha }}</summary>
+                <div class="accordion-content">
+                    <div class="bolillas-q6">
+                        {% for num in sorteo.pozo_extra %}
+                            <span class="bolilla-q6 bolilla-extra">{{ num }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+
+        {% else %}
+
+            <div class="sin-resultados">
+                <p>No hay resultados de Quini 6 disponibles para la fecha {{ fecha }}.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    {% include 'nav_loterias.html' %}
+
+</body>
+</html>

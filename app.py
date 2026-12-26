@@ -364,6 +364,40 @@ def telekino():
         fecha=fecha_seleccionada,
         fechas=fechas
     )
+# =====================================================
+# QUINI 6
+# =====================================================
+
+@app.route("/quini6")
+def quini6():
+    carpeta = Path(__file__).resolve().parent
+    ruta_historial = carpeta / "quini6_historial.json"
+    ruta_ultimo = carpeta / "quini6.json"
+
+    sorteos = []
+    if ruta_historial.exists():
+        datos_hist = json.loads(ruta_historial.read_text(encoding="utf-8"))
+        sorteos = datos_hist.get("sorteos", [])
+    elif ruta_ultimo.exists():
+        sorteos = [json.loads(ruta_ultimo.read_text(encoding="utf-8"))]
+
+    fechas = [s["fecha"] for s in sorteos]
+    fecha_seleccionada = request.args.get("fecha", "")
+
+    if not fecha_seleccionada and fechas:
+        fecha_seleccionada = fechas[0]
+
+    sorteo_actual = next(
+        (s for s in sorteos if s["fecha"] == fecha_seleccionada),
+        sorteos[0] if sorteos else {}
+    )
+
+    return render_template(
+        "quini6.html",
+        sorteo=sorteo_actual,
+        fecha=fecha_seleccionada,
+        fechas=fechas
+    )
 
 # =====================================================
 # INICIAR APLICACION
