@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados Telekino y ReKino</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='image/favicon.ico') }}"
+          type="image/x-icon">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <style>
+        /* Estilos específicos para las bolillas de Telekino */
+        .bolillas-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+            padding: 15px 10px;
+            max-width: 360px;
+            margin: 0 auto;
+        }
+        .bolilla-tk {
+            aspect-ratio: 1 / 1;
+            background: #0d6efd;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.15rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .bolilla-rk {
+            background: #d97706;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="buenosaires-container">
+
+        <h2>Telekino y ReKino</h2>
+
+        <!-- FORMULARIO DE CONSULTA POR FECHA -->
+        <form method="GET"
+              action="{{ url_for('telekino') }}"
+              class="filtros-buenosaires">
+
+            <div class="campo">
+                <label for="fecha">Fecha del Sorteo</label>
+                <select id="fecha" name="fecha" required>
+                    {% for f in fechas %}
+                        <option value="{{ f }}" {% if f == fecha %}selected{% endif %}>
+                            {{ f }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">
+                Consultar
+            </button>
+
+        </form>
+
+        <!-- RESULTADOS DEL SORTEO -->
+        {% if sorteo and sorteo.telekino %}
+
+            <div class="cabeza-box" style="display: flex; justify-content: center; align-items: center; gap: 10px;">
+                <span class="titulo-cabeza" style="color: #ffffff; font-size: 1.3rem;">
+                    Concurso N°
+                </span>
+                <span class="numero-cabeza" style="color: #fbbf24; font-size: 1.5rem; font-weight: bold;">
+                    {{ sorteo.concurso }}
+                </span>
+            </div>
+
+
+            <!-- TELEKINO TRADICIONAL -->
+            <details class="accordion" open>
+                <summary>
+                    Telekino Tradicional - {{ sorteo.fecha }}
+                </summary>
+
+                <div class="accordion-content">
+                    <div class="bolillas-grid">
+                        {% for num in sorteo.telekino %}
+                            <span class="bolilla-tk">{{ num }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+
+            <!-- REKINO -->
+            <details class="accordion" open>
+                <summary>
+                    ReKino - {{ sorteo.fecha }}
+                </summary>
+
+                <div class="accordion-content">
+                    <div class="bolillas-grid">
+                        {% for num in sorteo.rekino %}
+                            <span class="bolilla-tk bolilla-rk">{{ num }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+
+        {% else %}
+
+            <div class="sin-resultados">
+                <p>
+                    No hay resultados de Telekino disponibles para la fecha {{ fecha }}.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    {% include 'nav_loterias.html' %}
+
+</body>
+</html>

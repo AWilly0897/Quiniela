@@ -17,6 +17,7 @@
     .nav-loterias .nav-entrerios { background: #7c3aed; }
     .nav-loterias .nav-mendoza { background: #dc2626; }
     .nav-loterias .nav-uruguaya { background: #0284c7; }
+    .nav-loterias .nav-telekino { background: #d97706; }
     .nav-loterias .nav-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px solid #e5e7eb; }
     .nav-loterias .nav-pie p { margin: 0; font-size: .92rem; color: #64748b; }
     .nav-loterias .nav-volver { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; border-radius: 9px; padding: 11px 18px; font: bold .94rem Arial, sans-serif; cursor: pointer; }
@@ -79,7 +80,8 @@
     'santafe': 'Santa Fe',
     'entrerios': 'Entre Ríos',
     'mendoza': 'Mendoza',
-    'uruguaya': 'Uruguaya'
+    'uruguaya': 'Uruguaya',
+    'telekino': 'Telekino'
 } %}
 
 <nav class="nav-loterias" aria-label="Navegación de loterías">
@@ -95,6 +97,8 @@
         <a href="{{ url_for('entrerios') }}" class="nav-boton nav-entrerios {% if request.endpoint == 'entrerios' %}activo{% endif %}" {% if request.endpoint == 'entrerios' %}aria-current="page"{% endif %}>Entre Ríos</a>
         <a href="{{ url_for('mendoza') }}" class="nav-boton nav-mendoza {% if request.endpoint == 'mendoza' %}activo{% endif %}" {% if request.endpoint == 'mendoza' %}aria-current="page"{% endif %}>Mendoza</a>
         <a href="{{ url_for('uruguaya') }}" class="nav-boton nav-uruguaya {% if request.endpoint == 'uruguaya' %}activo{% endif %}" {% if request.endpoint == 'uruguaya' %}aria-current="page"{% endif %}>Uruguaya</a>
+        <a href="{{ url_for('telekino') }}" class="nav-boton nav-telekino {% if request.endpoint == 'telekino' %}activo{% endif %}" {% if request.endpoint == 'telekino' %}aria-current="page"{% endif %}>Telekino</a>
+    
     </div>
 
     <div class="nav-pie">

@@ -251,12 +251,52 @@
         }
 
         .publicidad {
+            width: 100%;
+            margin: 25px auto;
+            padding: 0;
             background: #fff;
-            border: 2px dashed #b8b8b8;
-            text-align: center;
-            padding: 35px;
+            border: none;
             border-radius: 12px;
-            margin-top: 25px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .publicidad img {
+            display: block;
+            max-width: 1500px; 
+            height: auto;
+            border-radius: 12px;
+            filter: brightness(1.3);
+        }
+
+        .publicidad {
+            position: relative;
+        }
+
+        .mensaje-anio {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+            padding: 20px 12px;
+            color: white;
+            background: rgba(221, 217, 217, 0.35);
+            box-sizing: border-box;
+        }
+
+        .mensaje-anio h2 {
+            font-size: clamp(16px, 3vw, 32px);
+            margin: 0 0 8px;
+            color: #350404;
+        }
+
+        .mensaje-anio p {
+            font-size: clamp(16px, 3vw, 32px);
+            margin: 0 0 8px;
+            color: #350404;
         }
 
         .publicidad h3 {
@@ -270,7 +310,7 @@
             padding: 20px;
             color: #666;
         }
-       
+
         /* ===================================
    CONTACTO Y TRANSFERENCIAS
 =================================== */
@@ -474,7 +514,12 @@
 
         <!-- PUBLICIDAD -->
         <div class="publicidad">
-            <h3>ESPACIO PUBLICITARIO 728 x 90</h3>
+            <img src="{{ url_for('static', filename='image/mercedez.jpeg') }}" alt="Saludo de Año Nuevo">
+
+            <div class="mensaje-anio">
+                <h2>¡Feliz Año Nuevo!</h2>
+                <p>Que el nuevo año traiga salud, felicidad y prosperidad para todos.</p>
+            </div>
         </div>
         <!-- POSIBLES SALIDORES (BLOQUE INDEPENDIENTE) -->
         {% include 'bloque_salidores.html' %}
@@ -483,8 +528,8 @@
         {% include 'bloque_contacto.html' %}
         <!-- AVISO LEGAL -->
         <section class="card aviso-legal">
-            <h2 style="font-size: 1rem;">⚖️ Información y Responsabilidad de Uso</h2>
-            
+            <h2 style="font-size: 1.2rem;">⚖️ Información y Responsabilidad de Uso</h2>
+
             <p>
                 Este sitio web tiene fines exclusivamente informativos y estadísticos.
             </p>
@@ -515,7 +560,7 @@
             QUINELA CIUDAD © 2026 Ernesto Ireneo Lora
         </footer>
 
-        
+
     </div>
 
 </body>
