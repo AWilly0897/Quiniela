@@ -398,6 +398,40 @@ def quini6():
         fecha=fecha_seleccionada,
         fechas=fechas
     )
+# =====================================================
+# BRINCO
+# =====================================================
+
+@app.route("/brinco")
+def brinco():
+    carpeta = Path(__file__).resolve().parent
+    ruta_historial = carpeta / "brinco_historial.json"
+    ruta_ultimo = carpeta / "brinco.json"
+
+    sorteos = []
+    if ruta_historial.exists():
+        datos_hist = json.loads(ruta_historial.read_text(encoding="utf-8"))
+        sorteos = datos_hist.get("sorteos", [])
+    elif ruta_ultimo.exists():
+        sorteos = [json.loads(ruta_ultimo.read_text(encoding="utf-8"))]
+
+    fechas = [s["fecha"] for s in sorteos]
+    fecha_seleccionada = request.args.get("fecha", "")
+
+    if not fecha_seleccionada and fechas:
+        fecha_seleccionada = fechas[0]
+
+    sorteo_actual = next(
+        (s for s in sorteos if s["fecha"] == fecha_seleccionada),
+        sorteos[0] if sorteos else {}
+    )
+
+    return render_template(
+        "brinco.html",
+        sorteo=sorteo_actual,
+        fecha=fecha_seleccionada,
+        fechas=fechas
+    )
 
 # =====================================================
 # INICIAR APLICACION

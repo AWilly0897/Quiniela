@@ -18,11 +18,13 @@
     .nav-loterias .nav-mendoza { background: #dc2626; }
     .nav-loterias .nav-uruguaya { background: #0284c7; }
     .nav-loterias .nav-telekino { background: #d97706; }
+    .nav-loterias .nav-quini6 { background: #15803d; }
+    .nav-loterias .nav-brinco { background: #8b5cf6; }
     .nav-loterias .nav-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px solid #e5e7eb; }
     .nav-loterias .nav-pie p { margin: 0; font-size: .92rem; color: #64748b; }
     .nav-loterias .nav-volver { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; border-radius: 9px; padding: 11px 18px; font: bold .94rem Arial, sans-serif; cursor: pointer; }
     .nav-loterias .nav-volver:hover { background: #e2e8f0; }
-    .nav-loterias .nav-quini6 { background: #15803d; }
+    
     @media (max-width:600px) {
         .nav-loterias { padding: 20px 16px; border-radius: 14px; }
         .nav-loterias .nav-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -83,7 +85,8 @@
     'mendoza': 'Mendoza',
     'uruguaya': 'Uruguaya',
     'telekino': 'Telekino',
-    'quini6': 'Quini 6'
+    'quini6': 'Quini 6',
+    'brinco': 'Brinco'
 } %}
 
 <nav class="nav-loterias" aria-label="Navegación de loterías">
@@ -101,6 +104,7 @@
         <a href="{{ url_for('uruguaya') }}" class="nav-boton nav-uruguaya {% if request.endpoint == 'uruguaya' %}activo{% endif %}" {% if request.endpoint == 'uruguaya' %}aria-current="page"{% endif %}>Uruguaya</a>
         <a href="{{ url_for('telekino') }}" class="nav-boton nav-telekino {% if request.endpoint == 'telekino' %}activo{% endif %}" {% if request.endpoint == 'telekino' %}aria-current="page"{% endif %}>Telekino</a>
         <a href="{{ url_for('quini6') }}" class="nav-boton nav-quini6 {% if request.endpoint == 'quini6' %}activo{% endif %}" {% if request.endpoint == 'quini6' %}aria-current="page"{% endif %}>Quini 6</a>
+        <a href="{{ url_for('brinco') }}" class="nav-boton nav-brinco {% if request.endpoint == 'brinco' %}activo{% endif %}" {% if request.endpoint == 'brinco' %}aria-current="page"{% endif %}>Brinco</a>
     </div>
 
     <div class="nav-pie">

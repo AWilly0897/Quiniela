@@ -13,9 +13,10 @@ CARPETA = Path(__file__).resolve().parent
 PROCESOS = [
     "extraer_loteria.py",
     "guardar_mysql.py",
-    "migrar_postgres.py",
     "extraer_telekino.py",
-    "extraer_quini6.py"
+    "extraer_quini6.py",
+    "extraer_brinco.py",
+    "migrar_postgres.py"
 ]
 
 
