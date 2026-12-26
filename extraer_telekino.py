@@ -138,10 +138,8 @@ def guardar_en_bd(datos):
 
     # Preparamos las dos modalidades según tu esquema estándar
     registros = [
-            # Dentro de guardar_en_bd (línea ~141)
-    ("Telekino", datos["concurso"], datos["fecha"], "Tradicional", json.dumps(datos["telekino"]), json.dumps({}), datos.get("fuente", "")),
-    ("ReKino", datos["concurso"], datos["fecha"], "ReKino", json.dumps(datos["rekino"]), json.dumps({}), datos.get("fuente", "")),
-
+        ("Telekino", datos["concurso"], datos["fecha"], "Tradicional", json.dumps(datos["telekino"]), json.dumps({})),
+        ("ReKino", datos["concurso"], datos["fecha"], "ReKino", json.dumps(datos["rekino"]), json.dumps({}))
     ]
 
     try:
@@ -157,13 +155,12 @@ def guardar_en_bd(datos):
                     modalidad VARCHAR(50) NOT NULL,
                     numeros TEXT NOT NULL,
                     premios TEXT,
-                    fuente TEXT NOT NULL,
                     UNIQUE (juego, concurso, modalidad)
                 );
             """)
             query = """
-                INSERT INTO sorteos_poceados (juego, concurso, fecha, modalidad, numeros, premios, fuente)
-                VALUES (%s, %s, %s, %s, %s, %s, %s)
+                INSERT INTO sorteos_poceados (juego, concurso, fecha, modalidad, numeros, premios)
+                VALUES (%s, %s, %s, %s, %s, %s)
                 ON CONFLICT (juego, concurso, modalidad) DO NOTHING;
             """
         else:
@@ -176,13 +173,12 @@ def guardar_en_bd(datos):
                     modalidad VARCHAR(50) NOT NULL,
                     numeros TEXT NOT NULL,
                     premios TEXT,
-                    fuente TEXT NOT NULL,
                     UNIQUE KEY unique_sorteo (juego, concurso, modalidad)
                 );
             """)
             query = """
-                INSERT IGNORE INTO sorteos_poceados (juego, concurso, fecha, modalidad, numeros, premios, fuente)
-                VALUES (%s, %s, %s, %s, %s, %s, %s);
+                INSERT IGNORE INTO sorteos_poceados (juego, concurso, fecha, modalidad, numeros, premios)
+                VALUES (%s, %s, %s, %s, %s, %s);
             """
 
         cursor.executemany(query, registros)
