@@ -20,6 +20,7 @@
     .nav-loterias .nav-telekino { background: #d97706; }
     .nav-loterias .nav-quini6 { background: #15803d; }
     .nav-loterias .nav-brinco { background: #8b5cf6; }
+    .nav-loterias .nav-loto { background: #059669; }
     .nav-loterias .nav-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px solid #e5e7eb; }
     .nav-loterias .nav-pie p { margin: 0; font-size: .92rem; color: #64748b; }
     .nav-loterias .nav-volver { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; border-radius: 9px; padding: 11px 18px; font: bold .94rem Arial, sans-serif; cursor: pointer; }
@@ -86,7 +87,8 @@
     'uruguaya': 'Uruguaya',
     'telekino': 'Telekino',
     'quini6': 'Quini 6',
-    'brinco': 'Brinco'
+    'brinco': 'Brinco',
+    'loto': 'Loto Plus'
 } %}
 
 <nav class="nav-loterias" aria-label="Navegación de loterías">
@@ -105,6 +107,8 @@
         <a href="{{ url_for('telekino') }}" class="nav-boton nav-telekino {% if request.endpoint == 'telekino' %}activo{% endif %}" {% if request.endpoint == 'telekino' %}aria-current="page"{% endif %}>Telekino</a>
         <a href="{{ url_for('quini6') }}" class="nav-boton nav-quini6 {% if request.endpoint == 'quini6' %}activo{% endif %}" {% if request.endpoint == 'quini6' %}aria-current="page"{% endif %}>Quini 6</a>
         <a href="{{ url_for('brinco') }}" class="nav-boton nav-brinco {% if request.endpoint == 'brinco' %}activo{% endif %}" {% if request.endpoint == 'brinco' %}aria-current="page"{% endif %}>Brinco</a>
+        <a href="{{ url_for('loto') }}" class="nav-boton nav-loto {% if request.endpoint == 'loto' %}activo{% endif %}" {% if request.endpoint == 'loto' %}aria-current="page"{% endif %}>Loto Plus</a>
+    
     </div>
 
     <div class="nav-pie">

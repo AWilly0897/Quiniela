@@ -16,6 +16,7 @@ PROCESOS = [
     "extraer_telekino.py",
     "extraer_quini6.py",
     "extraer_brinco.py",
+    "extraer_loto.py",
     "migrar_postgres.py"
 ]
 

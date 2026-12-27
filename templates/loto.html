@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados Loto Plus</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='image/favicon.ico') }}"
+          type="image/x-icon">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <style>
+        .bolillas-loto {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 10px;
+        }
+        .bolilla-loto {
+            width: 44px;
+            height: 44px;
+            background: #dc2626;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.15rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .bolilla-match { background: #2563eb; }
+        .bolilla-desquite { background: #059669; }
+        .bolilla-sale { background: #d97706; }
+        .bolilla-plus {
+            background: #1e293b;
+            border: 2px solid #fbbf24;
+            color: #fbbf24;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="buenosaires-container">
+
+        <h2>Loto Plus</h2>
+
+        <!-- FORMULARIO DE CONSULTA POR FECHA -->
+        <form method="GET"
+              action="{{ url_for('loto') }}"
+              class="filtros-buenosaires">
+
+            <div class="campo">
+                <label for="fecha">Fecha del Sorteo</label>
+                <select id="fecha" name="fecha" required>
+                    {% for f in fechas %}
+                        <option value="{{ f }}" {% if f == fecha %}selected{% endif %}>
+                            {{ f }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">
+                Consultar
+            </button>
+
+        </form>
+
+        <!-- RESULTADOS DEL SORTEO -->
+        {% if sorteo and sorteo.tradicional %}
+
+            <div class="cabeza-box" style="display: flex; justify-content: center; align-items: center; gap: 10px;">
+                <span class="titulo-cabeza" style="color: #ffffff; font-size: 1.3rem;">
+                    Concurso N°
+                </span>
+                <span class="numero-cabeza" style="color: #fbbf24; font-size: 1.5rem; font-weight: bold;">
+                    {{ sorteo.concurso }}
+                </span>
+                {% if sorteo.numero_plus is not none %}
+                    <span style="color: #ffffff; font-size: 1.1rem; margin-left: 10px;">
+                        | Plus: <strong style="color: #fbbf24;">{{ sorteo.numero_plus }}</strong>
+                    </span>
+                {% endif %}
+            </div>
+
+            <!-- TRADICIONAL -->
+            <details class="accordion" open>
+                <summary>Tradicional - {{ sorteo.fecha }}</summary>
+                <div class="accordion-content">
+                    <div class="bolillas-loto">
+                        {% for num in sorteo.tradicional %}
+                            <span class="bolilla-loto">{{ num }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+
+            <!-- MATCH -->
+            <details class="accordion" open>
+                <summary>Match - {{ sorteo.fecha }}</summary>
+                <div class="accordion-content">
+                    <div class="bolillas-loto">
+                        {% for num in sorteo.match %}
+                            <span class="bolilla-loto bolilla-match">{{ num }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+
+            <!-- DESQUITE -->
+            <details class="accordion" open>
+                <summary>Desquite - {{ sorteo.fecha }}</summary>
+                <div class="accordion-content">
+                    <div class="bolillas-loto">
+                        {% for num in sorteo.desquite %}
+                            <span class="bolilla-loto bolilla-desquite">{{ num }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+
+            <!-- SALE O SALE -->
+            <details class="accordion" open>
+                <summary>Sale o Sale - {{ sorteo.fecha }}</summary>
+                <div class="accordion-content">
+                    <div class="bolillas-loto">
+                        {% for num in sorteo.sale_o_sale %}
+                            <span class="bolilla-loto bolilla-sale">{{ num }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+
+        {% else %}
+
+            <div class="sin-resultados">
+                <p>No hay resultados de Loto Plus disponibles para la fecha {{ fecha }}.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    {% include 'nav_loterias.html' %}
+
+</body>
+</html>
