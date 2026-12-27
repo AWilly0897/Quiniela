@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados Loto 5 Plus</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='image/favicon.ico') }}"
+          type="image/x-icon">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <style>
+        .bolillas-brinco {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 10px;
+        }
+        .bolilla-loto5 {
+            width: 46px;
+            height: 46px;
+            background: #059669;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="buenosaires-container">
+
+        <h2>Loto 5 Plus</h2>
+
+        <!-- FORMULARIO DE CONSULTA POR FECHA -->
+        <form method="GET"
+              action="{{ url_for('loto5') }}"
+              class="filtros-buenosaires">
+
+            <div class="campo">
+                <label for="fecha">Fecha del Sorteo</label>
+                <select id="fecha" name="fecha" required>
+                    {% for f in fechas %}
+                        <option value="{{ f }}" {% if f == fecha %}selected{% endif %}>
+                            {{ f }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">
+                Consultar
+            </button>
+
+        </form>
+
+        <!-- RESULTADOS DEL SORTEO -->
+        {% if sorteo and sorteo.tradicional %}
+
+            <div class="cabeza-box" style="display: flex; justify-content: center; align-items: center; gap: 10px;">
+                <span class="titulo-cabeza" style="color: #ffffff; font-size: 1.3rem;">
+                    Concurso N°
+                </span>
+                <span class="numero-cabeza" style="color: #fbbf24; font-size: 1.5rem; font-weight: bold;">
+                    {{ sorteo.concurso }}
+                </span>
+            </div>
+
+            <!-- LOTO 5 TRADICIONAL -->
+            <details class="accordion" open>
+                <summary>Loto 5 Plus - {{ sorteo.fecha }}</summary>
+                <div class="accordion-content">
+                    <div class="bolillas-brinco">
+                        {% for num in sorteo.tradicional %}
+                            <span class="bolilla-loto5">{{ num }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </details>
+
+        {% else %}
+
+            <div class="sin-resultados">
+                <p>No hay resultados de Loto 5 disponibles para la fecha {{ fecha }}.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    {% include 'nav_loterias.html' %}
+
+</body>
+</html>

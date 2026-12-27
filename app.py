@@ -466,6 +466,76 @@ def loto():
         fecha=fecha_seleccionada,
         fechas=fechas
     )
+# =====================================================
+# LOTO 5 PLUS
+# =====================================================
+
+@app.route("/loto5")
+def loto5():
+    carpeta = Path(__file__).resolve().parent
+    ruta_historial = carpeta / "loto5_historial.json"
+    ruta_ultimo = carpeta / "loto5.json"
+
+    sorteos = []
+    if ruta_historial.exists():
+        datos_hist = json.loads(ruta_historial.read_text(encoding="utf-8"))
+        sorteos = datos_hist.get("sorteos", [])
+    elif ruta_ultimo.exists():
+        sorteos = [json.loads(ruta_ultimo.read_text(encoding="utf-8"))]
+
+    fechas = [s["fecha"] for s in sorteos]
+    fecha_seleccionada = request.args.get("fecha", "")
+
+    if not fecha_seleccionada and fechas:
+        fecha_seleccionada = fechas[0]
+
+    sorteo_actual = next(
+        (s for s in sorteos if s["fecha"] == fecha_seleccionada),
+        sorteos[0] if sorteos else {}
+    )
+
+    return render_template(
+        "loto5.html",
+        sorteo=sorteo_actual,
+        fecha=fecha_seleccionada,
+        fechas=fechas
+    )
+
+
+# =====================================================
+# QUINIELA POCEADA
+# =====================================================
+
+@app.route("/poceada")
+def poceada():
+    carpeta = Path(__file__).resolve().parent
+    ruta_historial = carpeta / "poceada_historial.json"
+    ruta_ultimo = carpeta / "poceada.json"
+
+    sorteos = []
+    if ruta_historial.exists():
+        datos_hist = json.loads(ruta_historial.read_text(encoding="utf-8"))
+        sorteos = datos_hist.get("sorteos", [])
+    elif ruta_ultimo.exists():
+        sorteos = [json.loads(ruta_ultimo.read_text(encoding="utf-8"))]
+
+    fechas = [s["fecha"] for s in sorteos]
+    fecha_seleccionada = request.args.get("fecha", "")
+
+    if not fecha_seleccionada and fechas:
+        fecha_seleccionada = fechas[0]
+
+    sorteo_actual = next(
+        (s for s in sorteos if s["fecha"] == fecha_seleccionada),
+        sorteos[0] if sorteos else {}
+    )
+
+    return render_template(
+        "poceada.html",
+        sorteo=sorteo_actual,
+        fecha=fecha_seleccionada,
+        fechas=fechas
+    )
 
 # =====================================================
 # INICIAR APLICACION
