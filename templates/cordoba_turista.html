@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Córdoba La Turista</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='image/favicon.ico') }}"
+          type="image/x-icon">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+<div class="cordoba-container">
+
+    <h2>Córdoba La Turista</h2>
+
+    <!-- FILTRO POR FECHA -->
+
+    <form method="GET" class="filtros-cordoba">
+
+        <div class="campo">
+
+            <label for="fecha">Fecha</label>
+
+            <input
+                type="date"
+                id="fecha"
+                name="fecha"
+                value="{{ fecha }}"
+            >
+
+        </div>
+
+        <button type="submit">
+            Consultar
+        </button>
+
+    </form>
+
+    <!-- RESULTADO A LA CABEZA -->
+
+    {% if premios %}
+
+    <div class="cabeza-box">
+
+        <span class="titulo-cabeza">
+            Cabeza
+        </span>
+
+        <span class="numero-cabeza">
+            {{ premios[0].numero }}
+        </span>
+
+    </div>
+
+    <!-- LOS 20 PREMIOS -->
+
+    <details class="accordion" open>
+
+        <summary>
+            Premios Córdoba La Turista - {{ fecha }}
+        </summary>
+
+        <div class="accordion-content">
+
+            {% for premio in premios %}
+
+            <div class="fila-premio">
+
+                <span class="posicion">
+                    {{ premio.posicion }}°
+                </span>
+
+                <span class="numero">
+                    {{ premio.numero }}
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </details>
+
+    {% else %}
+
+    <div class="sin-resultados">
+
+        <p>
+            No hay resultados disponibles de
+            Córdoba La Turista para la fecha {{ fecha }}.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% include 'nav_loterias.html' %}
+
+</body>
+</html>
