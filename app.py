@@ -18,6 +18,7 @@ def consultar_loteria(tabla, fecha="", turno="Previa"):
         "ciudad",
         "buenosaires",
         "cordoba",
+        "cordoba_turista",
         "santafe",
         "entrerios",
         "mendoza",
@@ -230,7 +231,30 @@ def cordoba():
         fechas=fechas
     )
 
+# =====================================================
+# CORDOBA LA TURISTA
+# =====================================================
 
+@app.route("/cordoba_turista")
+def cordoba_turista():
+
+    fecha = request.args.get("fecha", "")
+
+    turno = "TURISTA"
+
+    premios, fechas, fecha = consultar_loteria(
+        "cordoba_turista",
+        fecha,
+        turno
+    )
+
+    return render_template(
+        "cordoba_turista.html",
+        premios=premios,
+        fecha=fecha,
+        turno=turno,
+        fechas=fechas
+    )
 # =====================================================
 # SANTA FE
 # =====================================================

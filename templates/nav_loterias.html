@@ -13,6 +13,7 @@
     .nav-loterias .nav-ciudad { background: #0faaa0; }
     .nav-loterias .nav-buenosaires { background: #2563eb; }
     .nav-loterias .nav-cordoba { background: #16a34a; }
+    .nav-loterias .nav-cordoba_turista { background: #15803d; }
     .nav-loterias .nav-santafe { background: #c2410c; }
     .nav-loterias .nav-entrerios { background: #7c3aed; }
     .nav-loterias .nav-mendoza { background: #dc2626; }
@@ -83,6 +84,7 @@
     'ciudad': 'Ciudad',
     'buenosaires': 'Buenos Aires',
     'cordoba': 'Córdoba',
+    'cordoba_turista': 'Córdoba La Turista',
     'santafe': 'Santa Fe',
     'entrerios': 'Entre Ríos',
     'mendoza': 'Mendoza',
@@ -104,6 +106,7 @@
         <a href="{{ url_for('ciudad') }}" class="nav-boton nav-ciudad {% if request.endpoint == 'ciudad' %}activo{% endif %}" {% if request.endpoint == 'ciudad' %}aria-current="page"{% endif %}>Ciudad</a>
         <a href="{{ url_for('buenosaires') }}" class="nav-boton nav-buenosaires {% if request.endpoint == 'buenosaires' %}activo{% endif %}" {% if request.endpoint == 'buenosaires' %}aria-current="page"{% endif %}>Buenos Aires</a>
         <a href="{{ url_for('cordoba') }}" class="nav-boton nav-cordoba {% if request.endpoint == 'cordoba' %}activo{% endif %}" {% if request.endpoint == 'cordoba' %}aria-current="page"{% endif %}>Córdoba</a>
+        <a href="{{ url_for('cordoba_turista') }}" class="nav-boton nav-cordoba_turista {% if request.endpoint == 'cordoba_turista' %}activo{% endif %}" {% if request.endpoint == 'cordoba_turista' %}aria-current="page"{% endif %}>Córdoba La Turista</a>
         <a href="{{ url_for('santafe') }}" class="nav-boton nav-santafe {% if request.endpoint == 'santafe' %}activo{% endif %}" {% if request.endpoint == 'santafe' %}aria-current="page"{% endif %}>Santa Fe</a>
         <a href="{{ url_for('entrerios') }}" class="nav-boton nav-entrerios {% if request.endpoint == 'entrerios' %}activo{% endif %}" {% if request.endpoint == 'entrerios' %}aria-current="page"{% endif %}>Entre Ríos</a>
         <a href="{{ url_for('mendoza') }}" class="nav-boton nav-mendoza {% if request.endpoint == 'mendoza' %}activo{% endif %}" {% if request.endpoint == 'mendoza' %}aria-current="page"{% endif %}>Mendoza</a>

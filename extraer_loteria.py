@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 CARPETA = Path(__file__).resolve().parent
 TURNOS = ["PREVIA", "PRIMERA", "MATUTINA", "VESPERTINA", "TARDE", "NOCTURNA"]
-BASE_URL = "https://loteriasmundiales.com.ar"
+BASE_URL = "https://www.loteriasmundiales.com.ar/Quinielas"
 LOTERIAS = {
     "ciudad": (f"{BASE_URL}/ciudad", "Quiniela de la Ciudad"),
     "buenosaires": (f"{BASE_URL}/buenos-aires", "Quiniela Buenos Aires"),
@@ -88,7 +88,11 @@ def extraer_loteria(url, nombre):
     soup = BeautifulSoup(resp.text, "html.parser")
     res = {"loteria": nombre, "fecha": None, **{t: [] for t in TURNOS}}
 
-    m_fecha = re.search(r"Resultados del d[ií]a\s+([^\n]*?\d{1,2}\s+de\s+[a-záéíóú]+\s+de\s+\d{4})", soup.get_text("\n", strip=True), re.I)
+    m_fecha = re.search(
+    r"(?:Cabezas del d[ií]a|Resultados del d[ií]a)\s+(?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)?\s*(\d{1,2}\s+de\s+[a-záéíóú]+\s+de\s+\d{4})",
+    soup.get_text(" ", strip=True),
+    re.I
+)
     if m_fecha:
         res["fecha"] = parsear_fecha(m_fecha.group(1))
     clave = detectar_loteria(nombre)
@@ -118,19 +122,64 @@ def extraer_loteria(url, nombre):
     return res
 
 def guardar_json(archivo, datos):
-    if not datos.get("fecha") or not any(len(datos.get(t, [])) == 20 for t in TURNOS):
+
+    fecha_nueva = datos.get("fecha")
+
+    if not fecha_nueva:
+        print(f"{archivo}: fecha no encontrada. No se modifica.")
         return False
+
     ruta = CARPETA / f"{archivo}.json"
-    items = list(datos.items())
-    cuerpo = "\n".join(
-        f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}{',' if i < len(items)-1 else ''}"
-        for i, (k, v) in enumerate(items)
-    )
-    tmp = ruta.with_suffix(".json.tmp")
-    tmp.write_text("{\n" + cuerpo + "\n}\n", encoding="utf-8")
-    tmp.replace(ruta)
-    print(f"Guardado: {ruta.name}")
+
+    # Leer los resultados existentes
+    anteriores = {}
+
+    if ruta.exists():
+        try:
+            with open(ruta, "r", encoding="utf-8") as f:
+                anteriores = json.load(f)
+        except (OSError, json.JSONDecodeError) as error:
+            print(f"{archivo}: ERROR leyendo JSON: {error}")
+            return False
+
+    # Si es la misma fecha, conservar los turnos existentes
+    if anteriores.get("fecha") == fecha_nueva:
+
+        for turno in TURNOS:
+
+            numeros_anteriores = anteriores.get(turno, [])
+            numeros_nuevos = datos.get(turno, [])
+
+            if len(numeros_anteriores) == 20:
+                datos[turno] = numeros_anteriores
+
+            elif len(numeros_nuevos) == 20:
+                datos[turno] = numeros_nuevos
+
+            else:
+                datos[turno] = []
+
+    # No guardar si no hay resultados completos
+    if not any(len(datos.get(t, [])) == 20 for t in TURNOS):
+        print(f"{archivo}: sin resultados nuevos. No se modifica.")
+        return False
+
+    # Guardar primero en un archivo temporal
+    temporal = ruta.with_suffix(".json.tmp")
+
+    try:
+        with open(temporal, "w", encoding="utf-8") as f:
+            json.dump(datos, f, ensure_ascii=False, indent=4)
+
+        temporal.replace(ruta)
+
+    except OSError as error:
+        print(f"{archivo}: ERROR guardando JSON: {error}")
+        return False
+
+    print(f"{archivo}: resultados guardados correctamente.")
     return True
+
 
 def ejecutar_extraccion():
     for archivo, (url, nombre) in LOTERIAS.items():
