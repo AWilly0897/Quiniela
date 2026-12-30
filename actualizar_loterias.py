@@ -13,21 +13,9 @@ CARPETA = Path(__file__).resolve().parent
 PROCESOS = [
     "extraer_loteria.py",
     "guardar_mysql.py",
-
-    # Cordoba La Turista
-    "extraer_cordoba_turista.py",
-    "guardar_cordoba_turista_mysql.py",
-
-    # Otros juegos
+    "migrar_postgres.py",
     "extraer_telekino.py",
-    "extraer_quini6.py",
-    "extraer_brinco.py",
-    "extraer_loto.py",
-    "extraer_loto5.py",
-    "extraer_poceada.py",
-
-    # Sincronizacion con Render
-    "migrar_postgres.py"
+    "extraer_quini6.py"
 ]
 
 

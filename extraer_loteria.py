@@ -1,197 +1,632 @@
-import json, re, unicodedata, requests
+import requests
+from bs4 import BeautifulSoup
+import re
+import json
+import unicodedata
+
 from datetime import datetime
 from pathlib import Path
-from bs4 import BeautifulSoup
+
+
+# =====================================================
+# CONFIGURACION
+# =====================================================
 
 CARPETA = Path(__file__).resolve().parent
-TURNOS = ["PREVIA", "PRIMERA", "MATUTINA", "VESPERTINA", "TARDE", "NOCTURNA"]
-BASE_URL = "https://www.loteriasmundiales.com.ar/Quinielas"
+
+TURNOS = [
+    "PREVIA",
+    "PRIMERA",
+    "MATUTINA",
+    "VESPERTINA",
+    "TARDE",
+    "NOCTURNA"
+]
+
 LOTERIAS = {
-    "ciudad": (f"{BASE_URL}/ciudad", "Quiniela de la Ciudad"),
-    "buenosaires": (f"{BASE_URL}/buenos-aires", "Quiniela Buenos Aires"),
-    "cordoba": (f"{BASE_URL}/cordoba", "Quiniela de Córdoba"),
-    "santafe": (f"{BASE_URL}/santa-fe", "Quiniela de Santa Fe"),
-    "entrerios": (f"{BASE_URL}/entre-rios", "Tombola de Entre Ríos"),
-    "mendoza": (f"{BASE_URL}/mendoza", "Quiniela de Mendoza"),
-    "uruguaya": (f"{BASE_URL}/uruguaya", "Quiniela Uruguaya"),
-}
-MESES = {
-    "enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6,
-    "julio": 7, "agosto": 8, "septiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12
+    "ciudad": (
+        "https://www.loteriasmundiales.com.ar/Quinielas/ciudad",
+        "Quiniela de la Ciudad"
+    ),
+
+    "buenosaires": (
+        "https://www.loteriasmundiales.com.ar/Quinielas/buenos-aires",
+        "Quiniela Buenos Aires"
+    ),
+
+    "cordoba": (
+        "https://www.loteriasmundiales.com.ar/Quinielas/cordoba",
+        "Quiniela de Córdoba"
+    ),
+
+    "santafe": (
+        "https://www.loteriasmundiales.com.ar/Quinielas/santa-fe",
+        "Quiniela de Santa Fe"
+    ),
+
+    "entrerios": (
+        "https://www.loteriasmundiales.com.ar/Quinielas/entre-rios",
+        "Tombola de Entre Ríos"
+    ),
+
+    "mendoza": (
+        "https://www.loteriasmundiales.com.ar/Quinielas/mendoza",
+        "Quiniela de Mendoza"
+    ),
+
+    "uruguaya": (
+        "https://www.loteriasmundiales.com.ar/Quinielas/uruguaya",
+        "Quiniela Uruguaya"
+    )
 }
 
-def limpiar(txt):
-    s = unicodedata.normalize("NFKD", str(txt).lower())
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    return re.sub(r"\s+", " ", s).strip()
 
-def parsear_fecha(txt):
-    m = re.search(r"(\d{1,2})\s+de\s+([a-z]+)\s+de\s+(\d{4})", limpiar(txt))
-    if not m or m.group(2) not in MESES:
+# =====================================================
+# NORMALIZAR TEXTOS
+# =====================================================
+
+def normalizar(texto):
+
+    texto = str(texto).lower()
+
+    texto = unicodedata.normalize(
+        "NFKD",
+        texto
+    )
+
+    texto = "".join(
+        caracter
+        for caracter in texto
+        if not unicodedata.combining(caracter)
+    )
+
+    texto = re.sub(r"\s+", " ", texto)
+
+    return texto.strip()
+
+
+# =====================================================
+# CONVERTIR FECHA
+# =====================================================
+
+def convertir_fecha(fecha_texto):
+
+    meses = {
+        "enero": 1,
+        "febrero": 2,
+        "marzo": 3,
+        "abril": 4,
+        "mayo": 5,
+        "junio": 6,
+        "julio": 7,
+        "agosto": 8,
+        "septiembre": 9,
+        "octubre": 10,
+        "noviembre": 11,
+        "diciembre": 12
+    }
+
+    texto = normalizar(fecha_texto)
+
+    encontrado = re.search(
+        r"(\d{1,2})\s+de\s+([a-z]+)\s+de\s+(\d{4})",
+        texto
+    )
+
+    if not encontrado:
         return None
+
+    dia = int(encontrado.group(1))
+    mes_nombre = encontrado.group(2)
+    anio = int(encontrado.group(3))
+
+    mes = meses.get(mes_nombre)
+
+    if not mes:
+        return None
+
     try:
-        return datetime(int(m.group(3)), MESES[m.group(2)], int(m.group(1))).strftime("%Y-%m-%d")
+
+        fecha = datetime(anio, mes, dia)
+
+        return fecha.strftime("%Y-%m-%d")
+
     except ValueError:
         return None
 
-def detectar_loteria(txt):
-    t = limpiar(txt)
-    mapa = {
-        "entrerios": ("tombola de entre rios", "quiniela de entre rios"),
-        "ciudad": ("quiniela de la ciudad",),
-        "buenosaires": ("quiniela buenos aires", "quiniela de buenos aires", "provincia de buenos aires"),
-        "cordoba": ("quiniela de cordoba",),
-        "santafe": ("quiniela de santa fe",),
-        "mendoza": ("quiniela de mendoza",),
-        "uruguaya": ("quiniela uruguaya",),
-    }
-    for clave, frases in mapa.items():
-        if any(f in t for f in frases):
-            return clave
+
+# =====================================================
+# IDENTIFICAR LOTERIA
+# =====================================================
+
+def identificar_loteria(texto):
+
+    texto = normalizar(texto)
+
+    if (
+        "tombola de entre rios" in texto
+        or "quiniela de entre rios" in texto
+    ):
+        return "entrerios"
+
+    if "quiniela de la ciudad" in texto:
+        return "ciudad"
+
+    if (
+        "quiniela buenos aires" in texto
+        or "quiniela de buenos aires" in texto
+        or "provincia de buenos aires" in texto
+    ):
+        return "buenosaires"
+
+    if "quiniela de cordoba" in texto:
+        return "cordoba"
+
+    if "quiniela de santa fe" in texto:
+        return "santafe"
+
+    if "quiniela de mendoza" in texto:
+        return "mendoza"
+
+    if "quiniela uruguaya" in texto:
+        return "uruguaya"
+
     return None
 
-def detectar_turno(txt):
-    t = limpiar(txt)
-    if re.search(r"\bprevia\b", t): return "PREVIA"
-    if re.search(r"\bprimera\b|\b1\s*\.?\s*[aoªº°]?\s*de la manana\b", t): return "PRIMERA"
-    if re.search(r"\bmatutina\b", t): return "MATUTINA"
-    if re.search(r"\bvespertina\b", t): return "VESPERTINA"
-    if re.search(r"\btarde\b", t): return "TARDE"
-    if re.search(r"\bnocturna\b", t): return "NOCTURNA"
-    return None
 
-def leer_premios(tabla, clave_lot):
+# =====================================================
+# IDENTIFICAR TURNO
+# =====================================================
+
+def identificar_turno(texto):
+
+    texto = normalizar(texto)
+
+    # PREVIA
+    if re.search(r"\bprevia\b", texto):
+        return "PREVIA"
+
+    # PRIMERA
+    # Reconoce:
+    # PRIMERA
+    # La 1ª de la Mañana
+    # El 1º de la Mañana
+    # El 1° de la Mañana
+    # La 1.ª de la Mañana
+
+    if (
+        re.search(r"\bprimera\b", texto)
+        or re.search(
+            r"\b1\s*\.?\s*[aoªº°]?\s*de la manana\b",
+            texto
+        )
+    ):
+        return "PRIMERA"
+
+    # MATUTINA
+    if re.search(r"\bmatutina\b", texto):
+        return "MATUTINA"
+
+    # VESPERTINA
+    if re.search(r"\bvespertina\b", texto):
+        return "VESPERTINA"
+
+    # TARDE
+    if re.search(r"\btarde\b", texto):
+        return "TARDE"
+
+    # NOCTURNA
+    if re.search(r"\bnocturna\b", texto):
+        return "NOCTURNA"
+
+    return None
+# =====================================================
+# EXTRAER LOS 20 PREMIOS DE UNA TABLA
+# =====================================================
+
+def extraer_premios(tabla, nombre_loteria):
+
     premios = {}
+
     for fila in tabla.find_all("tr"):
-        celdas = [c.get_text(" ", strip=True) for c in fila.find_all(["td", "th"])]
-        if len(celdas) < 4:
+
+        columnas = fila.find_all(["td", "th"])
+
+        valores = [
+            columna.get_text(" ", strip=True)
+            for columna in columnas
+        ]
+
+        if len(valores) < 4:
             continue
-        for pos_txt, num in [(celdas[0], celdas[1]), (celdas[2], celdas[3])]:
-            pos_txt, num = pos_txt.strip(), num.strip()
-            if not pos_txt.isdigit() or not re.fullmatch(r"\d{1,5}", num):
+
+        pares = [
+            (valores[0], valores[1]),
+            (valores[2], valores[3])
+        ]
+
+        for posicion_texto, numero in pares:
+
+            posicion_texto = posicion_texto.strip()
+            numero = numero.strip()
+
+            if not posicion_texto.isdigit():
                 continue
-            pos = int(pos_txt)
-            if not 1 <= pos <= 20:
+
+            posicion = int(posicion_texto)
+
+            if not 1 <= posicion <= 20:
                 continue
-            if clave_lot == "uruguaya":
-                num = num[-3:].zfill(3)
+
+            # Admitir números de 3, 4 o 5 cifras
+            if not re.fullmatch(r"\d{3,5}", numero):
+                continue
+
+            # Córdoba y Buenos Aires:
+            # eliminar la decena de mil si tiene 5 cifras
+            if nombre_loteria in ("cordoba", "buenosaires"):
+
+                if len(numero) == 5:
+                    numero = numero[-4:]
+
+            # Uruguaya:
+            # conservar exactamente sus tres cifras
+            elif nombre_loteria == "uruguaya":
+
+                if len(numero) != 3:
+                    continue
+
+            # Otras loterías:
+            # conservar las cuatro cifras
             else:
-                num = num[-4:].zfill(4)
-            if pos in premios and premios[pos] != num:
+
+                if len(numero) != 4:
+                    continue
+
+            if (
+                posicion in premios
+                and premios[posicion] != numero
+            ):
                 return []
-            premios[pos] = num
-    return [premios[i] for i in range(1, 21)] if len(premios) == 20 else []
 
-def extraer_loteria(url, nombre):
-    resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
-    res = {"loteria": nombre, "fecha": None, **{t: [] for t in TURNOS}}
+            premios[posicion] = numero
 
-    m_fecha = re.search(
-    r"(?:Cabezas del d[ií]a|Resultados del d[ií]a)\s+(?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)?\s*(\d{1,2}\s+de\s+[a-záéíóú]+\s+de\s+\d{4})",
-    soup.get_text(" ", strip=True),
-    re.I
-)
-    if m_fecha:
-        res["fecha"] = parsear_fecha(m_fecha.group(1))
-    clave = detectar_loteria(nombre)
-    if not res["fecha"] or not clave:
-        return res
+    if set(premios.keys()) != set(range(1, 21)):
+        return []
 
-    conflictivos = set()
+    return [
+        premios[posicion]
+        for posicion in range(1, 21)
+    ]
+
+
+# =====================================================
+# EXTRAER UNA LOTERIA
+# =====================================================
+
+def extraer_loteria(url, nombre_loteria):
+
+    headers = {
+        "User-Agent": "Mozilla/5.0"
+    }
+
+    respuesta = requests.get(
+        url,
+        headers=headers,
+        timeout=30
+    )
+
+    respuesta.raise_for_status()
+
+    soup = BeautifulSoup(
+        respuesta.text,
+        "html.parser"
+    )
+
+    texto = soup.get_text(
+        "\n",
+        strip=True
+    )
+
+    resultado = {
+        "loteria": nombre_loteria,
+        "fecha": None
+    }
+
+    for turno in TURNOS:
+        resultado[turno] = []
+
+    # -------------------------------------------------
+    # IDENTIFICAR FECHA
+    # -------------------------------------------------
+
+    fecha_match = re.search(
+        r"Resultados del d[ií]a\s+"
+        r"([^\n]*?\d{1,2}\s+de\s+"
+        r"[a-záéíóú]+\s+de\s+\d{4})",
+        texto,
+        re.IGNORECASE
+    )
+
+    if fecha_match:
+
+        resultado["fecha"] = convertir_fecha(
+            fecha_match.group(1)
+        )
+
+    if not resultado["fecha"]:
+
+        print(
+            f"ADVERTENCIA: fecha no encontrada "
+            f"para {nombre_loteria}"
+        )
+
+        return resultado
+
+    # -------------------------------------------------
+    # IDENTIFICAR LOTERIA SOLICITADA
+    # -------------------------------------------------
+
+    nombre_clave = identificar_loteria(
+        nombre_loteria
+    )
+
+    if not nombre_clave:
+
+        print(
+            f"ADVERTENCIA: loteria desconocida: "
+            f"{nombre_loteria}"
+        )
+
+        return resultado
+
+    # -------------------------------------------------
+    # RECORRER LAS TABLAS DE RESULTADOS
+    # -------------------------------------------------
+
+    turnos_conflictivos = set()
+
     for tabla in soup.find_all("table"):
-        enc = tabla.find_previous(["h3", "h4"])
-        if not enc or detectar_loteria(enc.get_text(" ", strip=True)) != clave:
+
+        # Buscar encabezado anterior a la tabla.
+
+        encabezado = tabla.find_previous(
+            ["h3", "h4"]
+        )
+
+        if encabezado is None:
             continue
-        partes = [enc.get_text(" ", strip=True)]
-        for el in enc.next_elements:
-            if el is tabla or getattr(el, "name", None) in ("h2", "h3", "h4", "table"):
+
+        nombre_en_pagina = encabezado.get_text(
+            " ",
+            strip=True
+        )
+
+        loteria_en_pagina = identificar_loteria(
+            nombre_en_pagina
+        )
+
+        # Evitar mezclar diferentes loterias.
+
+        if loteria_en_pagina != nombre_clave:
+            continue
+
+        # -------------------------------------------------
+        # BUSCAR TURNO ENTRE ENCABEZADO Y TABLA
+        # -------------------------------------------------
+
+        textos_turno = []
+
+        for elemento in encabezado.next_elements:
+
+            if elemento is tabla:
                 break
-            if isinstance(el, str) and el.strip():
-                partes.append(el.strip())
-        turno = detectar_turno(" ".join(partes))
-        nums = leer_premios(tabla, clave) if turno else []
-        if not turno or len(nums) != 20 or turno in conflictivos:
+
+            if getattr(elemento, "name", None) in (
+                "h2", "h3", "h4", "table"
+            ):
+                break
+
+            if isinstance(elemento, str):
+
+                texto_elemento = elemento.strip()
+
+                if texto_elemento:
+                    textos_turno.append(
+                        texto_elemento
+                    )
+
+        # Incluir encabezado y textos encontrados.
+
+        texto_turno = " ".join(
+            [nombre_en_pagina] + textos_turno
+        )
+
+        turno = identificar_turno(texto_turno)
+
+        if not turno:
             continue
-        if res[turno] and res[turno] != nums:
-            res[turno] = []
-            conflictivos.add(turno)
-        elif not res[turno]:
-            res[turno] = nums
-    return res
 
-def guardar_json(archivo, datos):
+        # -------------------------------------------------
+        # EXTRAER PREMIOS
+        # -------------------------------------------------
 
-    fecha_nueva = datos.get("fecha")
+        numeros = extraer_premios(tabla, nombre_clave)
 
-    if not fecha_nueva:
-        print(f"{archivo}: fecha no encontrada. No se modifica.")
+        if len(numeros) != 20:
+            continue
+
+        # -------------------------------------------------
+        # EVITAR RESULTADOS CONTRADICTORIOS
+        # -------------------------------------------------
+
+        if turno in turnos_conflictivos:
+            continue
+
+        if resultado[turno]:
+
+            if resultado[turno] != numeros:
+
+                print(
+                    f"ADVERTENCIA: resultados "
+                    f"contradictorios en "
+                    f"{nombre_loteria} - {turno}"
+                )
+
+                resultado[turno] = []
+
+                turnos_conflictivos.add(turno)
+
+            continue
+
+        resultado[turno] = numeros
+
+    return resultado
+
+
+# =====================================================
+# GUARDAR JSON HORIZONTAL
+# =====================================================
+
+def guardar_json(nombre_archivo, datos):
+
+    ruta = CARPETA / f"{nombre_archivo}.json"
+
+    # Evitar guardar extracciones sin fecha.
+
+    if not datos.get("fecha"):
+
+        print(
+            f"No se guarda {ruta.name}: "
+            "fecha invalida"
+        )
+
         return False
 
-    ruta = CARPETA / f"{archivo}.json"
+    # Comprobar sorteos completos.
 
-    # Leer los resultados existentes
-    anteriores = {}
+    turnos_completos = [
+        turno
+        for turno in TURNOS
+        if len(datos.get(turno, [])) == 20
+    ]
 
-    if ruta.exists():
-        try:
-            with open(ruta, "r", encoding="utf-8") as f:
-                anteriores = json.load(f)
-        except (OSError, json.JSONDecodeError) as error:
-            print(f"{archivo}: ERROR leyendo JSON: {error}")
-            return False
+    if not turnos_completos:
 
-    # Si es la misma fecha, conservar los turnos existentes
-    if anteriores.get("fecha") == fecha_nueva:
+        print(
+            f"No se guarda {ruta.name}: "
+            "ningun sorteo completo"
+        )
 
-        for turno in TURNOS:
-
-            numeros_anteriores = anteriores.get(turno, [])
-            numeros_nuevos = datos.get(turno, [])
-
-            if len(numeros_anteriores) == 20:
-                datos[turno] = numeros_anteriores
-
-            elif len(numeros_nuevos) == 20:
-                datos[turno] = numeros_nuevos
-
-            else:
-                datos[turno] = []
-
-    # No guardar si no hay resultados completos
-    if not any(len(datos.get(t, [])) == 20 for t in TURNOS):
-        print(f"{archivo}: sin resultados nuevos. No se modifica.")
         return False
 
-    # Guardar primero en un archivo temporal
+    # Preparar JSON horizontal.
+
+    elementos = list(datos.items())
+
+    lineas = ["{"]
+
+    for indice, (clave, valor) in enumerate(elementos):
+
+        clave_json = json.dumps(
+            clave,
+            ensure_ascii=False
+        )
+
+        valor_json = json.dumps(
+            valor,
+            ensure_ascii=False
+        )
+
+        coma = "," if indice < len(elementos) - 1 else ""
+
+        lineas.append(
+            f"  {clave_json}: {valor_json}{coma}"
+        )
+
+    lineas.append("}")
+
+    contenido = "\n".join(lineas) + "\n"
+
+    # Escribir primero un archivo temporal.
+
     temporal = ruta.with_suffix(".json.tmp")
 
-    try:
-        with open(temporal, "w", encoding="utf-8") as f:
-            json.dump(datos, f, ensure_ascii=False, indent=4)
+    temporal.write_text(
+        contenido,
+        encoding="utf-8"
+    )
 
-        temporal.replace(ruta)
+    temporal.replace(ruta)
 
-    except OSError as error:
-        print(f"{archivo}: ERROR guardando JSON: {error}")
-        return False
+    print(f"Guardado: {ruta.name}")
 
-    print(f"{archivo}: resultados guardados correctamente.")
     return True
 
 
+# =====================================================
+# EJECUTAR LAS SIETE LOTERIAS
+# =====================================================
+
 def ejecutar_extraccion():
-    for archivo, (url, nombre) in LOTERIAS.items():
-        print(f"\nProcesando: {nombre}")
+
+    print("\nINICIANDO EXTRACCION")
+    print("=" * 50)
+
+    for nombre_archivo, datos_loteria in LOTERIAS.items():
+
+        url, nombre_loteria = datos_loteria
+
+        print(f"\nProcesando: {nombre_loteria}")
+
         try:
-            datos = extraer_loteria(url, nombre)
-            print("Fecha:", datos["fecha"])
-            for t in TURNOS:
-                print(f"{t}: {len(datos[t])} numeros")
-            guardar_json(archivo, datos)
-        except Exception as err:
-            print(f"ERROR en {nombre}: {err}")
+
+            datos = extraer_loteria(
+                url,
+                nombre_loteria
+            )
+
+            print(
+                f"Fecha: {datos['fecha']}"
+            )
+
+            for turno in TURNOS:
+
+                cantidad = len(
+                    datos.get(turno, [])
+                )
+
+                print(
+                    f"{turno}: {cantidad} numeros"
+                )
+
+            guardar_json(
+                nombre_archivo,
+                datos
+            )
+
+        except requests.RequestException as error:
+
+            print(
+                f"ERROR de conexion en "
+                f"{nombre_loteria}: {error}"
+            )
+
+        except Exception as error:
+
+            print(
+                f"ERROR en {nombre_loteria}: "
+                f"{error}"
+            )
+
+    print("\nEXTRACCION FINALIZADA")
+    print("=" * 50)
+
+
+# =====================================================
+# INICIO
+# =====================================================
 
 if __name__ == "__main__":
+
     ejecutar_extraccion()

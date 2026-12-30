@@ -18,7 +18,6 @@ def consultar_loteria(tabla, fecha="", turno="Previa"):
         "ciudad",
         "buenosaires",
         "cordoba",
-        "cordoba_turista",
         "santafe",
         "entrerios",
         "mendoza",
@@ -231,30 +230,7 @@ def cordoba():
         fechas=fechas
     )
 
-# =====================================================
-# CORDOBA LA TURISTA
-# =====================================================
 
-@app.route("/cordoba_turista")
-def cordoba_turista():
-
-    fecha = request.args.get("fecha", "")
-
-    turno = "TURISTA"
-
-    premios, fechas, fecha = consultar_loteria(
-        "cordoba_turista",
-        fecha,
-        turno
-    )
-
-    return render_template(
-        "cordoba_turista.html",
-        premios=premios,
-        fecha=fecha,
-        turno=turno,
-        fechas=fechas
-    )
 # =====================================================
 # SANTA FE
 # =====================================================
@@ -418,144 +394,6 @@ def quini6():
 
     return render_template(
         "quini6.html",
-        sorteo=sorteo_actual,
-        fecha=fecha_seleccionada,
-        fechas=fechas
-    )
-# =====================================================
-# BRINCO
-# =====================================================
-
-@app.route("/brinco")
-def brinco():
-    carpeta = Path(__file__).resolve().parent
-    ruta_historial = carpeta / "brinco_historial.json"
-    ruta_ultimo = carpeta / "brinco.json"
-
-    sorteos = []
-    if ruta_historial.exists():
-        datos_hist = json.loads(ruta_historial.read_text(encoding="utf-8"))
-        sorteos = datos_hist.get("sorteos", [])
-    elif ruta_ultimo.exists():
-        sorteos = [json.loads(ruta_ultimo.read_text(encoding="utf-8"))]
-
-    fechas = [s["fecha"] for s in sorteos]
-    fecha_seleccionada = request.args.get("fecha", "")
-
-    if not fecha_seleccionada and fechas:
-        fecha_seleccionada = fechas[0]
-
-    sorteo_actual = next(
-        (s for s in sorteos if s["fecha"] == fecha_seleccionada),
-        sorteos[0] if sorteos else {}
-    )
-
-    return render_template(
-        "brinco.html",
-        sorteo=sorteo_actual,
-        fecha=fecha_seleccionada,
-        fechas=fechas
-    )
-# =====================================================
-# LOTO PLUS
-# =====================================================
-
-@app.route("/loto")
-def loto():
-    carpeta = Path(__file__).resolve().parent
-    ruta_historial = carpeta / "loto_historial.json"
-    ruta_ultimo = carpeta / "loto.json"
-
-    sorteos = []
-    if ruta_historial.exists():
-        datos_hist = json.loads(ruta_historial.read_text(encoding="utf-8"))
-        sorteos = datos_hist.get("sorteos", [])
-    elif ruta_ultimo.exists():
-        sorteos = [json.loads(ruta_ultimo.read_text(encoding="utf-8"))]
-
-    fechas = [s["fecha"] for s in sorteos]
-    fecha_seleccionada = request.args.get("fecha", "")
-
-    if not fecha_seleccionada and fechas:
-        fecha_seleccionada = fechas[0]
-
-    sorteo_actual = next(
-        (s for s in sorteos if s["fecha"] == fecha_seleccionada),
-        sorteos[0] if sorteos else {}
-    )
-
-    return render_template(
-        "loto.html",
-        sorteo=sorteo_actual,
-        fecha=fecha_seleccionada,
-        fechas=fechas
-    )
-# =====================================================
-# LOTO 5 PLUS
-# =====================================================
-
-@app.route("/loto5")
-def loto5():
-    carpeta = Path(__file__).resolve().parent
-    ruta_historial = carpeta / "loto5_historial.json"
-    ruta_ultimo = carpeta / "loto5.json"
-
-    sorteos = []
-    if ruta_historial.exists():
-        datos_hist = json.loads(ruta_historial.read_text(encoding="utf-8"))
-        sorteos = datos_hist.get("sorteos", [])
-    elif ruta_ultimo.exists():
-        sorteos = [json.loads(ruta_ultimo.read_text(encoding="utf-8"))]
-
-    fechas = [s["fecha"] for s in sorteos]
-    fecha_seleccionada = request.args.get("fecha", "")
-
-    if not fecha_seleccionada and fechas:
-        fecha_seleccionada = fechas[0]
-
-    sorteo_actual = next(
-        (s for s in sorteos if s["fecha"] == fecha_seleccionada),
-        sorteos[0] if sorteos else {}
-    )
-
-    return render_template(
-        "loto5.html",
-        sorteo=sorteo_actual,
-        fecha=fecha_seleccionada,
-        fechas=fechas
-    )
-
-
-# =====================================================
-# QUINIELA POCEADA
-# =====================================================
-
-@app.route("/poceada")
-def poceada():
-    carpeta = Path(__file__).resolve().parent
-    ruta_historial = carpeta / "poceada_historial.json"
-    ruta_ultimo = carpeta / "poceada.json"
-
-    sorteos = []
-    if ruta_historial.exists():
-        datos_hist = json.loads(ruta_historial.read_text(encoding="utf-8"))
-        sorteos = datos_hist.get("sorteos", [])
-    elif ruta_ultimo.exists():
-        sorteos = [json.loads(ruta_ultimo.read_text(encoding="utf-8"))]
-
-    fechas = [s["fecha"] for s in sorteos]
-    fecha_seleccionada = request.args.get("fecha", "")
-
-    if not fecha_seleccionada and fechas:
-        fecha_seleccionada = fechas[0]
-
-    sorteo_actual = next(
-        (s for s in sorteos if s["fecha"] == fecha_seleccionada),
-        sorteos[0] if sorteos else {}
-    )
-
-    return render_template(
-        "poceada.html",
         sorteo=sorteo_actual,
         fecha=fecha_seleccionada,
         fechas=fechas
