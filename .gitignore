@@ -24,13 +24,8 @@ migrar_postgres.py
 # ============================
 respaldo_json/
 
-# ============================
-# IGNORAR TODOS LOS JSON DE RESULTADOS
-# ============================
-*.json
 
-# Si algún JSON específico sí debe subirse, habilitar así:
-# !templates/*.json
+
 
 # ============================
 # ARCHIVOS DE PYTHON A IGNORAR
